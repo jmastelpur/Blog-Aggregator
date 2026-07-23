@@ -245,8 +245,7 @@ func handlerAddFeed(s *state, cmd command, user database.User) error {
 }
 
 func handlerFollow(s *state, cmd command, user database.User) error {
-	/* It takes a single url argument and creates a new feed follow record for the current user.
-	It should print the name of the feed and the current user once the record is created (which the query we just made should support). You'll need a query to look up feeds by URL. */
+	/* It takes a single url argument and creates a new feed follow record for the current user. */
 
 	if len(cmd.Args) < 2 {
 		fmt.Printf("Usage: agg follow <feed_url>\n")
@@ -372,13 +371,7 @@ func parsePubDate(pubDate string) (time.Time, error) {
 }
 
 func scrapeFeeds(s *state) {
-	/* Update your scraper to save posts. Instead of printing out the titles of the posts, save them to the database!
-	If you encounter an error where the post with that URL already exists, just ignore it. That will happen a lot.
-	If it's a different error, you should probably log it.
-	Make sure that you're parsing the "published at" time properly from the feeds. Sometimes they might be in a different format than you expect, so you might need to handle that.
-	You may have to manually convert the data into database/sql types.
-	Nullable SQL columns generate database/sql nullable types in sqlc, like sql.NullString and sql.NullTime.
-	Parse published_at into a sql.NullTime. If parsing fails, leave it invalid instead of crashing the scraper.*/
+	/* It fetches the next feed to scrape, marks it as fetched, fetches the feed, and saves the posts to the database. It should handle errors gracefully and print them to the console. */
 
 	ctx := context.Background()
 
